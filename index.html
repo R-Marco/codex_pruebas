@@ -3,11 +3,135 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="refresh" content="0; url=./prueba_juego_web/index.html">
-  <title>Brisa · Un vuelo de papel</title>
-  <style>body{background:#1a1135;color:#fff9e6;font-family:sans-serif}a{color:inherit}</style>
+  <meta name="description" content="Explora los proyectos de R-Marco. Abre cada experimento en el navegador o consulta su documentación en GitHub.">
+  <title>Proyectos · codex_pruebas</title>
+  <style>
+    :root{--ink:#131a2d;--blue:#314df4;--line:#dce1ea;--muted:#526077}
+    *{box-sizing:border-box}
+    body{margin:0;background:#f6f7fb;color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif}
+    a{color:inherit;text-decoration:none}
+    a:focus-visible{outline:3px solid #ec6722;outline-offset:4px}
+    svg{width:1.2em;height:1.2em;flex:none}
+    header,main,footer{width:min(1120px,88%);margin:auto}
+    header,footer,.brand,.repo,.actions,.actions a,.category,.hero{display:flex;align-items:center}
+    header,footer,.hero{justify-content:space-between}
+    header{padding:26px 0;border-bottom:1px solid var(--line)}
+    .brand{gap:11px;font:bold 20px/1 monospace;letter-spacing:-.07em}
+    .brand svg{color:var(--blue);width:36px;height:36px}
+    .repo,.readme{gap:8px;font-size:14px;font-weight:600}
+    .repo:hover,.readme:hover,footer a:hover{color:var(--blue);text-decoration:underline}
+    .hero{position:relative;padding:clamp(50px,6.4vw,85px) 0;isolation:isolate}
+    h1,h2,p{margin:0}
+    h1,h2{line-height:1;letter-spacing:-.065em}
+    h1{font-size:clamp(56px,8.2vw,108px)}
+    h1 span{color:var(--blue)}
+    p{color:var(--muted);text-wrap:pretty}
+    .hero p{margin-top:19px;font-size:clamp(16px,1.4vw,20px)}
+    .art{position:absolute;right:0;width:35%;height:88%;z-index:-1;display:grid;place-items:center;
+      background:radial-gradient(#d5daed 1px,transparent 1.4px) center / 15px 15px}
+    .art svg{position:absolute;width:100%;height:100%;color:var(--blue)}
+    .orbit{transform-origin:180px 125px;animation:drift 10s ease-in-out infinite alternate}
+    @keyframes drift{to{transform:rotate(14deg)}}
+    article{display:grid;grid-template-columns:54% 46%;background:white;border:1px solid var(--line);
+      border-radius:24px;padding:12px;box-shadow:0 12px 32px #1c315209,0 2px 6px #1c315205}
+    article+article{margin-top:28px}
+    .cover{position:relative;display:grid;place-items:center;overflow:hidden;border-radius:15px;
+      background:linear-gradient(125deg,#2033ac,#5f85ff);color:#fff;min-height:320px;aspect-ratio:1.68;width:100%;align-self:center}
+    .cover svg{width:26%;height:40%}
+    .cover img{position:absolute;width:100%;height:100%;object-fit:cover;transition:transform .45s}
+    .cover:hover img{transform:scale(1.035)}
+    .details{padding:clamp(24px,3.8vw,52px);align-self:center;overflow-wrap:anywhere}
+    .category{gap:9px;color:var(--blue);font:bold 12px monospace;letter-spacing:.13em;text-transform:uppercase}
+    .category:before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+    h2{margin:16px 0;font-size:clamp(40px,4vw,58px)}
+    .details p{font-size:clamp(16px,1.25vw,18px)}
+    .actions{gap:clamp(18px,2.4vw,36px);margin-top:28px;flex-wrap:wrap}
+    .open{background:var(--blue);color:white;gap:18px;border-radius:12px;padding:13px 22px;font-weight:600;transition:background .2s}
+    .open:hover{background:#1b31c9}
+    .readme svg{width:20px;height:20px}
+    footer{margin:54px auto 0;border-top:1px solid var(--line);padding:22px 0 32px;color:var(--muted);font:13px monospace}
+    @media(max-width:850px){
+      article{grid-template-columns:100%}
+      .cover{min-height:0}
+      .details{padding:28px 18px}
+      .hero p{max-width:60vw}
+    }
+    @media(max-width:620px){
+      header,main,footer{width:91%}
+      header{padding:18px 0}
+      .brand{font-size:16px;gap:7px}
+      .brand svg{width:29px;height:29px}
+      .art{width:26%;height:95px;top:24px}
+      h1{font-size:13vw}
+      .hero{padding:42px 0 30px}
+      .hero p{max-width:100%;margin-top:22px}
+      article{padding:8px;border-radius:20px}
+      .details{padding:24px 12px 18px}
+      .open{padding:12px 17px}
+      footer{margin-top:35px}
+    }
+    @media(prefers-reduced-motion:reduce){.orbit{animation:none}.cover img{transition:none}}
+  </style>
 </head>
 <body>
-  <a href="./prueba_juego_web/index.html">Jugar a Brisa</a>
+  <svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true">
+    <symbol id="marca" viewBox="0 0 40 40">
+      <path fill="currentColor" d="M1 12 20 1l19 11-19 11zM1 20l5-3 14 8 14-8 5 3-19 11zM1 28l5-3 14 8 14-8 5 3-19 11z"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24">
+      <path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="2.2" fill="none"/>
+    </symbol>
+    <symbol id="book" viewBox="0 0 24 24">
+      <path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+  <header>
+    <div class="brand"><svg aria-hidden="true"><use href="#marca"/></svg>codex_pruebas</div>
+    <a class="repo" href="https://github.com/R-Marco/codex_pruebas">GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </header>
+  <main>
+    <div class="hero">
+      <div>
+        <h1>Proyectos<span>.</span></h1>
+        <p>Experimentos de código para explorar en el navegador.</p>
+      </div>
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 360 250" fill="none" stroke="currentColor" stroke-width="1.6">
+          <g class="orbit">
+            <ellipse id="ring" cx="180" cy="125" rx="149" ry="56" transform="rotate(-35 180 125)"/>
+            <g id="bundle">
+              <use href="#ring" transform="rotate(4 180 125)"/>
+              <use href="#ring" transform="rotate(8 180 125)"/>
+              <use href="#ring" transform="rotate(12 180 125)"/>
+              <use href="#ring" transform="rotate(16 180 125)"/>
+              <use href="#ring" transform="rotate(20 180 125)"/>
+            </g>
+            <use href="#bundle" transform="rotate(20 180 125)"/>
+            <use href="#bundle" transform="rotate(40 180 125)"/>
+          </g>
+          <path fill="currentColor" stroke="none" d="M180 96q3 26 29 29-26 3-29 29-3-26-29-29 26-3 29-29"/>
+          <path d="M18 45h14m-7-7v14m296 143h14m-7-7v14"/>
+        </svg>
+      </div>
+    </div>
+    <!-- inicio: proyectos -->
+    <article>
+      <a class="cover" href="./prueba_juego_web/index.html" aria-label="Jugar · Brisa" tabindex="-1"><img src="./prueba_juego_web/portada.png" alt=""></a>
+      <div class="details">
+        <span class="category">Videojuego</span>
+        <h2>Brisa</h2>
+        <p>Pilota un avión de papel al atardecer. Esquiva las sombras y recoge estrellas para activar el turbo antes de que caiga la noche.</p>
+        <div class="actions">
+          <a class="open" href="./prueba_juego_web/index.html" aria-label="Jugar · Brisa">Jugar <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="readme" href="https://github.com/R-Marco/codex_pruebas/tree/main/prueba_juego_web#readme" aria-label="Leer documentación de Brisa"><svg aria-hidden="true"><use href="#book"/></svg> README</a>
+        </div>
+      </div>
+    </article>
+    <!-- fin: proyectos -->
+  </main>
+  <footer>
+    <a href="https://github.com/R-Marco">@R-Marco</a>
+    <span>codex_pruebas</span>
+  </footer>
 </body>
 </html>

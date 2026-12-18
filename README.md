@@ -1,33 +1,27 @@
-<div align="center">
+# codex_pruebas
 
-# 🛩️ BRISA · Un vuelo de papel
+[**Explorar el catálogo ↗**](https://r-marco.github.io/codex_pruebas/)
 
-**Tres vidas. Un avión de papel. ¿Cuántos metros puedes volar antes de que caiga la noche?**
+Este monorepo reúne proyectos independientes. Cada carpeta tiene su propia documentación, código y recursos. Puedes descargar el repositorio y abrir el `index.html` de la raíz para explorar la colección sin servidor.
 
-### [▶ Jugar en el navegador](https://r-marco.github.io/codex_pruebas/prueba_juego_web/)
+## Añadir un proyecto
 
-</div>
+1. Crea una carpeta en la raíz con un nombre corto y estable. La carpeta determina su URL.
+2. Añade un `README.md` con un título de nivel uno y un primer párrafo breve en texto plano. Ambos aparecerán en la tarjeta.
+3. Para una web, incluye un `index.html` y todos los recursos que necesita, con rutas relativas. Si el proyecto carece de página web, su tarjeta llevará al código en GitHub.
+4. Ejecuta `python3 catalogo.py` para actualizar la portada local. Comprueba los enlaces y guarda el resultado junto al proyecto.
 
-Sobrevuela el lago, cruza los huecos entre las sombras y persigue las estrellas. El cielo cambia de color mientras el vuelo se acelera. Tu mejor distancia se guarda en el navegador.
+Puedes incluir una imagen `portada.webp`, `portada.png`, `portada.jpg` o `portada.svg`. Para personalizar la categoría y el botón de un proyecto web, añade un archivo opcional `proyecto.json` dentro de su carpeta.
 
-## Cómo volar
+```json
+{
+  "categoria": "Herramienta",
+  "accion": "Abrir"
+}
+```
 
-| Acción | Teclado | Ratón o pantalla táctil |
-| --- | --- | --- |
-| Despegar y subir | Mantén pulsada la barra espaciadora, ↑ o W | Mantén pulsado |
-| Bajar | Suelta la tecla | Suelta el botón o levanta el dedo |
-| Pausar | P o Esc | Pulsa Ⅱ |
-| Reanudar | P o Esc | Toca la pantalla |
-| Activar o silenciar el sonido | M | Usa el volumen del dispositivo |
+## Publicación automática
 
-**✦ Turbo** · Recoge cinco estrellas para atravesar las sombras durante cuatro segundos. Cada estrella que atrapes con el turbo activo suma diez metros extra.
+Cada push a `main` ejecuta el [flujo de GitHub Actions](.github/workflows/pages.yml). El generador vuelve a detectar los proyectos y crea el sitio estático en `_site/`. GitHub Pages publica ese directorio. La portada funciona sin consultar la API de GitHub desde el navegador.
 
-> Para mantener la altura, da toques cortos. Las estrellas marcan el centro de los pasos entre sombras.
-
-## Jugar sin conexión
-
-Descarga el proyecto, descomprime el archivo y abre [`prueba_juego_web/index.html`](prueba_juego_web/index.html). Basta con que [`brisa.js`](prueba_juego_web/brisa.js) esté en la misma carpeta. El navegador dibuja el paisaje con Canvas y genera los sonidos con Web Audio.
-
-## Publicación
-
-La [dirección original](https://r-marco.github.io/codex_pruebas/) redirige al juego en `prueba_juego_web/`. Cada push a `main` actualiza la [versión pública](https://r-marco.github.io/codex_pruebas/prueba_juego_web/).
+El generador solo usa la biblioteca estándar de Python 3. Para modificar el diseño, edita `index.html` fuera del bloque delimitado por los comentarios de proyectos.

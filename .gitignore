@@ -31,3 +31,7 @@ tmp/
 .test.*
 playwright-report/
 test-results/
+
+# Catálogo generado para GitHub Pages
+/_site/
+__pycache__/
