@@ -1,0 +1,33 @@
+# Configuración privada y credenciales
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+*.p12
+*.pfx
+.npmrc
+.aws/
+.ssh/
+credentials*.json
+secrets*.json
+
+# Editores y sistema operativo
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Dependencias, pruebas y archivos temporales
+node_modules/
+coverage/
+.cache/
+tmp/
+*.tmp
+*.log
+.test.*
+playwright-report/
+test-results/
