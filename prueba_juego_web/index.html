@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Brisa · Un vuelo de papel</title>
+<style>
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none}
+body{margin:0;overflow:hidden;background:#1a1135;color:#fff9e6;font-family:Arial,Helvetica,sans-serif;touch-action:none}
+canvas{display:block;width:100vw;height:100dvh}
+#panel,#hud,#help{position:fixed;inset:0;pointer-events:none}
+#panel{text-align:center;text-shadow:0 3px 30px #57133266}
+#head{position:absolute;top:14%;width:100%}
+h1{font-size:min(19vw,20vh);font-weight:1000;letter-spacing:-.065em;transform:skew(-10deg);margin:0 0 .08em;line-height:1}
+small,#sub,#help{font-weight:bold;font-size:clamp(10px,1.6vmin,16px);letter-spacing:.24em;text-transform:uppercase}
+#call{position:absolute;bottom:12%;width:100%}
+#play{background:#fffae9;color:#24163e;display:inline-block;padding:17px 32px;border-radius:40px;font-size:14px;letter-spacing:.14em;font-weight:900;box-shadow:0 6px 24px #29123455;text-shadow:none}
+#info{margin:18px auto 0;font-weight:600;font-size:clamp(12px,2vmin,18px)}
+#hud{padding:4vmin;display:flex;justify-content:space-between;font-size:clamp(20px,4vmin,42px);font-weight:900;text-shadow:0 2px 6px #301339aa;font-variant-numeric:tabular-nums}
+#hud small{display:block;font-size:11px;letter-spacing:.14em;margin-top:4px}
+#charge{text-align:right;color:#ffe77f}
+#help{top:auto;bottom:5%;text-align:center;letter-spacing:.13em}
+[hidden]{display:none!important}
+@media(max-height:500px){#call{bottom:5%}#info{margin-top:8px}#play{padding:12px 25px}}
+#pause,#sound{position:fixed;inset:0;display:grid;place-content:center;background:#190f3388;text-align:center;pointer-events:none}
+#pause b{font-size:10vmin;font-style:italic;letter-spacing:-.05em;margin-bottom:12px}
+#sound{background:none;top:11%;bottom:auto;text-shadow:0 2px 6px #231332}
+#keys{position:absolute;bottom:3%;width:100%;font-size:10px;letter-spacing:.14em;opacity:.76}
+@media(pointer:coarse),(max-height:510px){#keys{display:none}}
+#hold{pointer-events:auto;position:absolute;top:3vmin;left:50%;transform:translateX(-50%);width:44px;height:44px;border:1px solid #fff5;border-radius:50%;background:#160e3344;color:#fff4d8;font:bold 16px Arial;cursor:pointer}
+#lives{font-size:clamp(17px,2.7vmin,30px)!important;color:#ff91a3}
+#help{width:fit-content;max-width:90%;margin:auto;background:#150d3199;border-radius:24px;padding:12px 18px;line-height:1.55}
+#play{animation:float 2.5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-5px);box-shadow:0 12px 27px #29123477}}
+@media(max-aspect-ratio:3/4){#head{top:21%}#call{bottom:16%}h1{font-size:23vw}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<section id="panel">
+<div id="head"><div id="sub">✦ &nbsp; Un vuelo de papel &nbsp; ✦</div><h1>BRISA</h1><small id="best"></small></div>
+<div id="keys">ESPACIO O CLIC &nbsp; / &nbsp; P &nbsp; PAUSA &nbsp; / &nbsp; M &nbsp; SONIDO</div><div id="call"><div id="play">VOLAR &nbsp; ▶</div><div id="info">Mantén pulsado para subir · Suelta para bajar</div></div>
+</section>
+<div id="hud" hidden><button id="hold" tabindex="-1" aria-label="Pausa">Ⅱ</button><div><span id="score"></span><small id="lives"></small></div><div id="charge"><span id="stars"></span><small id="meter"></small></div></div>
+<div id="help" hidden>Esquiva las sombras · 5 estrellas activan el turbo</div>
+<div id="pause" hidden><b>PAUSA</b><small>Pulsa para seguir</small></div>
+<small id="sound" hidden></small>
+<script src="brisa.js"></script>
+</body></html>

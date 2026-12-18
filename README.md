@@ -4,7 +4,7 @@
 
 **Tres vidas. Un avión de papel. ¿Cuántos metros puedes volar antes de que caiga la noche?**
 
-### [▶ Jugar en el navegador](https://r-marco.github.io/codex_pruebas/)
+### [▶ Jugar en el navegador](https://r-marco.github.io/codex_pruebas/prueba_juego_web/)
 
 </div>
 
@@ -26,8 +26,8 @@ Sobrevuela el lago, cruza los huecos entre las sombras y persigue las estrellas.
 
 ## Jugar sin conexión
 
-Descarga el proyecto, descomprime el archivo y abre [`index.html`](index.html). Basta con que [`brisa.js`](brisa.js) esté en la misma carpeta. El navegador dibuja el paisaje con Canvas y genera los sonidos con Web Audio.
+Descarga el proyecto, descomprime el archivo y abre [`prueba_juego_web/index.html`](prueba_juego_web/index.html). Basta con que [`brisa.js`](prueba_juego_web/brisa.js) esté en la misma carpeta. El navegador dibuja el paisaje con Canvas y genera los sonidos con Web Audio.
 
 ## Publicación
 
-GitHub Pages sirve el juego desde la raíz de la rama `main`. Cada push a esa rama actualiza la [versión pública](https://r-marco.github.io/codex_pruebas/).
+La [dirección original](https://r-marco.github.io/codex_pruebas/) redirige al juego en `prueba_juego_web/`. Cada push a `main` actualiza la [versión pública](https://r-marco.github.io/codex_pruebas/prueba_juego_web/).
